@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Agent Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="bg-shape bg-shape--left"></div>
+  <div class="bg-shape bg-shape--right"></div>
+
+  <main class="page">
+    <section id="login-card" class="card card--login visible">
+      <p class="eyebrow">Production AI Agent</p>
+      <h1>Sign in to chat</h1>
+      <p class="subtitle">Use your backend API key to open a secure session in this browser.</p>
+
+      <form id="login-form" class="form" autocomplete="off">
+        <label for="display-name">Display name</label>
+        <input id="display-name" name="displayName" type="text" maxlength="40" placeholder="Your name" required>
+
+        <label for="api-key">API key</label>
+        <input id="api-key" name="apiKey" type="password" placeholder="Paste AGENT_API_KEY" required>
+
+        <button id="login-btn" type="submit">Login</button>
+      </form>
+
+      <p id="login-error" class="error" aria-live="polite"></p>
+    </section>
+
+    <section id="chat-card" class="card card--chat" aria-live="polite">
+      <header class="chat-header">
+        <div>
+          <p class="eyebrow">Chat Console</p>
+          <h2 id="welcome-text">Welcome</h2>
+        </div>
+        <button id="logout-btn" class="ghost" type="button">Logout</button>
+      </header>
+
+      <div id="chat-log" class="chat-log"></div>
+
+      <form id="chat-form" class="composer" autocomplete="off">
+        <textarea id="chat-input" rows="2" maxlength="2000" placeholder="Ask something..." required></textarea>
+        <button id="send-btn" type="submit">Send</button>
+      </form>
+
+      <p id="chat-error" class="error" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

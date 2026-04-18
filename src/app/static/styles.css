@@ -1,0 +1,258 @@
+:root {
+  --paper: #fcfbf7;
+  --paper-2: #fffdf8;
+  --ink: #16212f;
+  --muted: #5b6775;
+  --line: #dce2ec;
+  --accent: #187f76;
+  --accent-2: #e96d3b;
+  --danger: #c43f3f;
+  --shadow: 0 16px 36px rgba(27, 47, 69, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 20% 12%, rgba(27, 152, 142, 0.18), transparent 40%),
+    radial-gradient(circle at 82% 15%, rgba(233, 109, 59, 0.18), transparent 34%),
+    linear-gradient(145deg, #f8f7f2 0%, #f4f8fb 55%, #fef9f1 100%);
+}
+
+.bg-shape {
+  position: fixed;
+  z-index: 0;
+  width: 380px;
+  height: 380px;
+  border-radius: 40% 60% 45% 55% / 55% 45% 55% 45%;
+  filter: blur(2px);
+  opacity: 0.55;
+}
+
+.bg-shape--left {
+  top: -140px;
+  left: -120px;
+  background: linear-gradient(140deg, rgba(24, 127, 118, 0.34), rgba(24, 127, 118, 0.04));
+}
+
+.bg-shape--right {
+  right: -120px;
+  bottom: -110px;
+  background: linear-gradient(200deg, rgba(233, 109, 59, 0.38), rgba(233, 109, 59, 0.06));
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.card {
+  width: min(760px, 100%);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper-2);
+  box-shadow: var(--shadow);
+  transform: translateY(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease, transform 260ms ease;
+}
+
+.card.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.card--login {
+  max-width: 520px;
+  padding: 32px;
+}
+
+.card--chat {
+  display: none;
+  padding: 20px;
+}
+
+.card--chat.visible {
+  display: block;
+}
+
+h1,
+h2 {
+  margin: 8px 0;
+  letter-spacing: -0.01em;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.79rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.subtitle {
+  margin-top: 0;
+  margin-bottom: 18px;
+  color: var(--muted);
+}
+
+.form {
+  display: grid;
+  gap: 10px;
+}
+
+label {
+  margin-top: 6px;
+  font-size: 0.93rem;
+}
+
+input,
+textarea,
+button {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 12px;
+  background: #fff;
+  color: var(--ink);
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid rgba(24, 127, 118, 0.28);
+  border-color: var(--accent);
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(130deg, var(--accent), #12625c);
+  color: #fff;
+}
+
+button:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.error {
+  min-height: 22px;
+  margin-bottom: 0;
+  color: var(--danger);
+  font-size: 0.92rem;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 12px;
+}
+
+.chat-log {
+  margin-top: 14px;
+  min-height: 320px;
+  max-height: 48vh;
+  overflow: auto;
+  padding: 4px;
+}
+
+.msg {
+  width: fit-content;
+  max-width: 88%;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  animation: pop-in 220ms ease;
+}
+
+.msg-user {
+  margin-left: auto;
+  border-color: rgba(24, 127, 118, 0.32);
+  background: rgba(24, 127, 118, 0.08);
+}
+
+.msg-assistant {
+  border-color: rgba(233, 109, 59, 0.34);
+  background: rgba(233, 109, 59, 0.08);
+}
+
+.msg small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+}
+
+.composer {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+@keyframes pop-in {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 700px) {
+  .page {
+    padding: 14px;
+  }
+
+  .card--login,
+  .card--chat {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .chat-log {
+    min-height: 280px;
+    max-height: 50vh;
+  }
+}

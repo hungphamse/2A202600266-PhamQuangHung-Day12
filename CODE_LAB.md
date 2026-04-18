@@ -347,14 +347,12 @@ Test:
 python app.py
 
 #  Không có key
-curl http://localhost:8000/ask -X POST \
-  -H "Content-Type: application/json" \
-  -d '{"question": "Hello"}'
+curl http://localhost:8000/ask -X POST -H "Content-Type: application/json"  -d '{"question": "Hello"}'
 
 #  Có key
-curl http://localhost:8000/ask -X POST \
-  -H "X-API-Key: secret-key-123" \
-  -H "Content-Type: application/json" \
+curl http://localhost:8000/ask -X POST `
+  -H "X-API-Key: secret-key-123" `
+  -H "Content-Type: application/json" `
   -d '{"question": "Hello"}'
 ```
 
