@@ -79,10 +79,10 @@ def run_checks():
     main_py = os.path.join(base, "app", "main.py")
     if os.path.exists(main_py):
         content = open(main_py).read()
-        results.append(check("/health endpoint defined",
-                             '"/health"' in content or "'/health'" in content))
-        results.append(check("/ready endpoint defined",
-                             '"/ready"' in content or "'/ready'" in content))
+        results.append(check("/api/health endpoint defined",
+                             '"/api/health"' in content or "'/api/health'" in content))
+        results.append(check("/api/ready endpoint defined",
+                             '"/api/ready"' in content or "'/api/ready'" in content))
         results.append(check("Authentication implemented",
                              "api_key" in content.lower() or "verify_token" in content))
         results.append(check("Rate limiting implemented",

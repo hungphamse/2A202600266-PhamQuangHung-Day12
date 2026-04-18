@@ -16,17 +16,32 @@
   <main class="page">
     <section id="login-card" class="card card--login visible">
       <p class="eyebrow">Production AI Agent</p>
-      <h1>Sign in to chat</h1>
-      <p class="subtitle">Use your backend API key to open a secure session in this browser.</p>
+      <h1 id="auth-title">Sign in to chat</h1>
+      <p id="auth-subtitle" class="subtitle">Use your username and password to open a secure session.</p>
 
       <form id="login-form" class="form" autocomplete="off">
-        <label for="display-name">Display name</label>
-        <input id="display-name" name="displayName" type="text" maxlength="40" placeholder="Your name" required>
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" maxlength="32" placeholder="your_username" required>
 
-        <label for="api-key">API key</label>
-        <input id="api-key" name="apiKey" type="password" placeholder="Paste AGENT_API_KEY" required>
+        <div id="email-wrap" class="hidden">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" maxlength="254" placeholder="you@example.com">
+        </div>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" maxlength="128" placeholder="Your password" required>
+
+        <div id="confirm-password-wrap" class="hidden">
+          <label for="confirm-password">Confirm password</label>
+          <input id="confirm-password" name="confirmPassword" type="password" maxlength="128" placeholder="Re-enter your password">
+        </div>
 
         <button id="login-btn" type="submit">Login</button>
+
+        <div class="auth-switch-row">
+          <span id="auth-mode-note" class="muted-note">Need an account?</span>
+          <button id="auth-toggle" class="link-btn" type="button">Register</button>
+        </div>
       </form>
 
       <p id="login-error" class="error" aria-live="polite"></p>

@@ -70,3 +70,7 @@ Tóm tắt kết quả kiểm thử:
 - Graceful shutdown: in-flight request hoàn tất và shutdown được log, không có lỗi 5xx do kill.
 - Stateless: conversation vẫn tồn tại sau khi kill instance (Redis giữ data).
 - Load balancing: requests phân phối across 3 replicas, hệ thống chịu được kill 1 replica.
+
+## Part 6:
+- URL: https://ai-agent-production-a432.up.railway.app/
+- Screenshot: ![railway screenshot](screenshots/image.png)

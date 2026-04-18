@@ -47,6 +47,11 @@ class Settings:
                 raise ValueError("AGENT_API_KEY must be set in production!")
             if "dev-jwt-secret" in self.jwt_secret:
                 raise ValueError("JWT_SECRET must be set in production!")
+            if not self.openai_api_key:
+                raise ValueError("OPENAI_API_KEY must be set in production!")
+            if not self.redis_url:
+                raise ValueError("REDIS_URL must be set in production!")
+
         if not self.openai_api_key:
             logger.warning("OPENAI_API_KEY not set — using mock LLM")
         return self

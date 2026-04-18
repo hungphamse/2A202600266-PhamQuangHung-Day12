@@ -4,7 +4,7 @@ services:
     runtime: docker
     region: singapore
     plan: starter
-    healthCheckPath: /health
+    healthCheckPath: /api/health
     autoDeploy: true
     envVars:
       - key: ENVIRONMENT
@@ -13,11 +13,19 @@ services:
         value: "1.0.0"
       - key: OPENAI_API_KEY
         sync: false
-      - key: AGENT_API_KEY
-        generateValue: true
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: ai-agent-redis
+          property: connectionString
       - key: JWT_SECRET
         generateValue: true
       - key: DAILY_BUDGET_USD
         value: "5.0"
       - key: RATE_LIMIT_PER_MINUTE
         value: "20"
+
+  - type: redis
+    name: ai-agent-redis
+    region: singapore
+    plan: starter
